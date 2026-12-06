@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Jobs\UserChangeEmail;
 use App\Models\User;
 use Auth;
+use DB;
 use Exception;
 use Hash;
 
@@ -19,8 +21,29 @@ class UserSecurityService
 
     public function updateAccount(array $data)
     {
+        if (array_key_exists("email", $data) && $data['email'] != Auth::user()->email) {
+            UserChangeEmail::dispatch(Auth::user(), $data['email']);
+
+            unset($data['email']);
+            $message = "Pedido de email enviado, confirme no seu novo email.";
+        }
+
         $this->userModel->where("email", Auth::user()->email)->update($data);
 
+        return $message ?? null;
+    }
+
+    public function updateEmail(string $token)
+    {
+        $order = DB::table(config('blind.table_change_email'))->where("token", $token)->first();
+
+        if (!$order) {
+            throw new Exception("Nenhum pedido foi realizado com este email.");
+        }
+
+        $this->userModel->where("email", Auth::user()->email)->update(["email"=>$order->target_email]);
+
+        DB::table(config('blind.table_change_email'))->where("token", $token)->delete();
     }
 
     public function updatePassword(array $data)

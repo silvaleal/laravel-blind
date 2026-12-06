@@ -142,7 +142,7 @@ it('redefine a senha com um token válido', function () {
         'password' => 'NewPassword1!',
         'password_confirmation' => 'NewPassword1!',
     ])
-        ->assertRedirect(route('user.login'))
+        ->assertRedirect(route('login'))
         ->assertSessionHas('success');
 
     expect(Hash::check('NewPassword1!', $user->fresh()->password))->toBeTrue();

@@ -19,7 +19,7 @@ class hasAdmin
         $user = Auth::user();
 
         if (! $user) {
-            return to_route('user.login');
+            return to_route('login');
         }
 
         if ($user->role !== 'admin') {

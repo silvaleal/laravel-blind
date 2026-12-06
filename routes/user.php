@@ -10,6 +10,7 @@ Route::prefix('/user')->middleware('auth')->group(function () {
     Route::get('/', [UserController::class, 'index'])->name('user.index');
     Route::get('/security', [UserSecurityController::class, 'index'])->name('user.security');
     Route::put('/security/account', [UserSecurityController::class, 'account'])->name('user.security.account');
+    Route::get('/security/change-email/{token}', [UserSecurityController::class, 'changeEmail'])->name('user.security.change-email');
     Route::put('/security/password', [UserSecurityController::class, 'password'])->name('user.security.password');
     Route::delete('/security', [UserSecurityController::class, 'delete'])->name('user.security.delete');
 
@@ -18,7 +19,7 @@ Route::prefix('/user')->middleware('auth')->group(function () {
 });
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'index'])->name('user.login');
+    Route::get('/login', [AuthController::class, 'index'])->name('login');
     Route::post('/login', [AuthController::class, 'store'])->name('user.login.store');
 
     Route::get('/cadastro', [AuthController::class, 'registerIndex'])->name('user.register');

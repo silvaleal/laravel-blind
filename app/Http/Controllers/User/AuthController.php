@@ -37,7 +37,7 @@ class AuthController extends Controller
     {
         $this->authService->logout($request);
 
-        return to_route('user.login');
+        return to_route('login');
     }
 
     public function registerIndex()

@@ -57,7 +57,7 @@ class RecoverPasswordController extends Controller
         $status = $this->passwordResetService->reset($request->validated());
 
         if ($status === Password::PASSWORD_RESET) {
-            return to_route('user.login')->with('success', 'Senha redefinida com sucesso.');
+            return to_route('login')->with('success', 'Senha redefinida com sucesso.');
         }
 
         $message = match ($status) {

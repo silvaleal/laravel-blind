@@ -26,12 +26,25 @@ class UserSecurityController extends Controller
         $data = $request->validated();
 
         try {
-            $this->userSecurityService->updateAccount($data);
+            $result = $this->userSecurityService->updateAccount($data);
 
-            return to_route('user.security')->with("success", "Dados atualizados com sucesso.");
+            return to_route('user.security')->with("success", $result ?? "Dados atualizados com sucesso.");
         } catch (\Throwable $th) {
             # TODO: Colocar o tratamento de error
         }
+    }
+
+    public function changeEmail(string $token)
+    {
+        try {
+            $this->userSecurityService->updateEmail($token);
+
+            return to_route('user.security')->with("success", "Dados atualizados com sucesso.");
+
+        } catch (\Throwable $th) {
+            # TODO: Colocar o tratamento de error
+        }
+
     }
 
     public function password(UserPasswordUpdate $request)
@@ -54,7 +67,7 @@ class UserSecurityController extends Controller
         try {
             $this->userSecurityService->delete($data);
 
-            return to_route('user.login')->with("success", "Dados atualizados com sucesso.");
+            return to_route('login')->with("success", "Dados atualizados com sucesso.");
         } catch (\Throwable $th) {
             # TODO: Colocar o tratamento de error
         }

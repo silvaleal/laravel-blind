@@ -58,7 +58,7 @@
         <p class="mt-6 text-center text-sm text-white/40">
             Lembrou a senha?
             <a class="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-white/80"
-                href="{{ route('user.login') }}">
+                href="{{ route('login') }}">
                 Voltar para o login
             </a>
         </p>

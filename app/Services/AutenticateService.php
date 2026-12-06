@@ -60,7 +60,7 @@ class AutenticateService
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return to_route("user.login");
+        return to_route("login");
     }
 
     # Método para salvar a sessão

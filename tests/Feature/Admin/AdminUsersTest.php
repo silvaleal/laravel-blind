@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Hash;
 uses(RefreshDatabase::class);
 
 it('redireciona visitantes para o login', function () {
-    $this->get(route('admin.index'))->assertRedirect(route('user.login'));
+    $this->get(route('admin.index'))->assertRedirect(route('login'));
 });
 
 it('bloqueia usuários comuns', function () {

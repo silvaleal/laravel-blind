@@ -20,7 +20,7 @@
                     Olá, {{ Auth::user()->name ?? 'visitante' }}.
                 </p>
                 <span class="text-white/20">·</span>
-                <a href="{{ Auth::check() ? route('user.index') : route('user.login') }}"
+                <a href="{{ Auth::check() ? route('user.index') : route('login') }}"
                    class="text-white/70 hover:text-white underline underline-offset-4 transition">
                     {{ Auth::check() ? 'Ir para minha área' : 'Entrar' }}
                 </a>
