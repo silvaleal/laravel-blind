@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <div x-data="{ open: false }" class="min-h-screen bg-gray-100">
+    <div x-data="{ open: false }" class="min-h-screen {{ config('blind.ui.dark_bg_color') }} {{ config('blind.ui.dark_text_color') }}">
 
         <div x-show="open" @click="open = false" class="fixed inset-0 z-20 bg-black/50 lg:hidden" x-transition>
         </div>

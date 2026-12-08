@@ -8,14 +8,14 @@
         @endif
 
         <header>
-            <h1 class="text-2xl font-semibold text-gray-900">Segurança</h1>
-            <p class="mt-1 text-sm text-gray-500">Atualize seus dados de acesso e gerencie sua conta.</p>
+            <h1 class="text-2xl font-semibold {{ config('blind.ui.dark_text_color') }}">Segurança</h1>
+            <p class="mt-1 text-sm {{ config('blind.ui.dark_text_secondary_color') }}">Atualize seus dados de acesso e gerencie sua conta.</p>
         </header>
 
-        <section class="rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-sm">
+        <section class="{{ config('blind.ui.card') }}">
             <div class="mb-5">
-                <h2 class="text-base font-semibold text-white">Dados pessoais</h2>
-                <p class="mt-1 text-sm text-white/50">Nome e email utilizados na sua conta.</p>
+                <h2 class="text-base font-semibold {{ config('blind.ui.dark_text_color') }}">Dados pessoais</h2>
+                <p class="mt-1 text-sm {{ config('blind.ui.dark_text_secondary_color') }}">Nome e email utilizados na sua conta.</p>
             </div>
 
             <form action="{{ route('user.security.account') }}" method="post" class="flex flex-col gap-4">
@@ -23,7 +23,7 @@
                 @method('PUT')
 
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-ui.input type="text" name="name" title="Nome" placeholder="Seu nome completo"
+                    <x-ui.input type="text" name="name" title="Nome" placeholder=""
                         autocomplete="name" :value="old('name', auth()->user()->name)" required />
 
                     <div>
@@ -47,10 +47,10 @@
             </form>
         </section>
 
-        <section class="rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-sm">
+        <section class="{{ config('blind.ui.card') }}">
             <div class="mb-5">
-                <h2 class="text-base font-semibold text-white">Alterar senha</h2>
-                <p class="mt-1 text-sm text-white/50">Use uma senha forte e diferente das anteriores.</p>
+                <h2 class="text-base font-semibold {{ config('blind.ui.dark_text_color') }}">Alterar senha</h2>
+                <p class="mt-1 text-sm {{ config('blind.ui.dark_text_secondary_color') }}">Use uma senha forte e diferente das anteriores.</p>
             </div>
 
             <form action="{{ url('/user/security/password') }}" method="post" class="flex flex-col gap-4">
@@ -79,10 +79,7 @@
         <section class="rounded-2xl border border-red-900/70 bg-red-950/50 p-6">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h2 class="text-base font-semibold text-red-400">Excluir conta</h2>
-                    <p class="mt-1 text-sm text-red-200/60">
-                        Todos os seus dados serão removidos permanentemente. Esta ação não pode ser desfeita.
-                    </p>
+                    <h2 class="text-base font-semibold">Excluir conta</h2>
                 </div>
 
                 <div class="shrink-0">

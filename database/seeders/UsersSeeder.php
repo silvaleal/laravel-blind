@@ -18,7 +18,8 @@ class UsersSeeder extends Seeder
             [
                 "name" => "teste1",
                 "email" => "teste1@email.com",
-                "password" => Hash::make("Mypassword@1")
+                "password" => Hash::make("Mypassword@1"),
+                "last_access" => now()
             ]
         ];
 

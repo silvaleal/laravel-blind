@@ -52,6 +52,8 @@ class AutenticateService
             "password" => Hash::make($data['password']),
         ]);
 
+        $user['last_acess'] = now();
+
         return $this->attempt($user);
     }
 

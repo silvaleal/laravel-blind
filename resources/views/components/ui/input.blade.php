@@ -10,8 +10,8 @@
 @php
     $hasError = $errors->has($name);
     $variants = [
-        'default' => 'border-white/10 bg-white/5 text-white focus:border-white/30 focus:ring-white/30 placeholder-white/30',
-        'danger' => 'border-red-500/40 bg-red-500/10 focus:border-red-500 focus:ring-red-500',
+        'default' => "border-white/10 {{ config('blind.ui.dark_input_color') }} text-white {{ config('blind.ui.dark_input_focus_color') }} {{ config('blind.ui.dark_placeholder_color') }}",
+        'danger' => "border-red-500/40 bg-red-500/10 focus:border-red-500 focus:ring-red-500",
     ];
 
     $variantClass = $variants[$variant] ?? $variants['default'];
