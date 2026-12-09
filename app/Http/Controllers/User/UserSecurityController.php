@@ -7,14 +7,14 @@ use App\Http\Requests\UserAccountUpdate;
 use App\Http\Requests\UserPasswordUpdate;
 use App\Http\Requests\UserSecurityDelete;
 use App\Services\UserSecurityService;
+use Auth;
 use Illuminate\Http\Request;
 
 class UserSecurityController extends Controller
 {
     public function __construct(
         protected UserSecurityService $userSecurityService
-    ) {
-    }
+    ) {}
 
     public function index()
     {
@@ -29,32 +29,6 @@ class UserSecurityController extends Controller
             $result = $this->userSecurityService->updateAccount($data);
 
             return to_route('user.security')->with("success", $result ?? "Dados atualizados com sucesso.");
-        } catch (\Throwable $th) {
-            # TODO: Colocar o tratamento de error
-        }
-    }
-
-    public function changeEmail(string $token)
-    {
-        try {
-            $this->userSecurityService->updateEmail($token);
-
-            return to_route('user.security')->with("success", "Dados atualizados com sucesso.");
-
-        } catch (\Throwable $th) {
-            # TODO: Colocar o tratamento de error
-        }
-
-    }
-
-    public function password(UserPasswordUpdate $request)
-    {
-        $data = $request->validated();
-
-        try {
-            $this->userSecurityService->updatePassword($data);
-
-            return to_route('user.security')->with("success", "Dados atualizados com sucesso.");
         } catch (\Throwable $th) {
             # TODO: Colocar o tratamento de error
         }

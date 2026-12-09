@@ -26,7 +26,6 @@ class AutenticateService
             throw new Exception(__("auth.failed"));
         }
 
-
         if (!Hash::check($data['password'], $account->password)) {
             throw new Exception(__("auth.failed"));
         }
@@ -68,6 +67,10 @@ class AutenticateService
     # Método para salvar a sessão
     public function attempt(User $account)
     {
+
+        $account->last_access = now();
+        $account->save();
+
         return Auth::login($account);
     }
 

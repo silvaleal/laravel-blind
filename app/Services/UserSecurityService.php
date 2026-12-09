@@ -41,7 +41,7 @@ class UserSecurityService
             throw new Exception("Nenhum pedido foi realizado com este email.");
         }
 
-        $this->userModel->where("email", Auth::user()->email)->update(["email"=>$order->target_email]);
+        $this->userModel->where("email", Auth::user()->email)->update(["email"=>$order->target_email, "email_verified_at"=>null]);
 
         DB::table(config('blind.table_change_email'))->where("token", $token)->delete();
     }

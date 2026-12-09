@@ -14,7 +14,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes, HasUuids;
 
-    protected $fillable = ["uuids", "name", "email", "password", "role", 'last_access'];
+    protected $fillable = ["uuid", "name", "email", "password", "role", 'last_access'];
 
     protected $hidden = [
         "password",
