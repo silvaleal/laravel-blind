@@ -13,8 +13,6 @@ return [
     // TODO: Fazer o verify_password_change e verify_email_change
 
     'verify_email_on_login' => true, // Exige email verificado para acessar as páginas
-    'verify_password_change' => false, // Exige código para recuperar a senha.
-    'verify_email_change' => false, // Exige verificação ao alterar o email.
 
     'table_reset_password' => 'password_reset_tokens',
     'table_change_email' => 'email_change_tokens',
