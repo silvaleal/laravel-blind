@@ -1,21 +1,25 @@
 <x-layouts.admin>
-    <div class="w-full flex flex-col gap-6">
 
-        <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h1 class="text-2xl font-semibold {{ config('blind.ui.dark_text_color') }}">Painel administrativo</h1>
-                <p class="mt-1 text-sm {{ config('blind.ui.dark_text_secondary_color') }}">Visão geral dos usuários e da plataforma.</p>
-            </div>
-        </header>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-3">
+        <div>
+            <h1 class="text-2xl font-semibold tracking-tight">
+                Painel administrativo
+            </h1>
+            <p class="text-sm {{ config('blind.ui.dark_text_secondary_color') }} mt-1">
+                Gestão da plataforma.
+            </p>
+        </div>
 
-        <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="{{ config('blind.ui.card') }}">
-                <p class="text-sm font-medium {{ config('blind.ui.dark_text_secondary_color') }}">Total de usuários</p>
-                <p class="mt-2 text-3xl font-semibold {{ config('blind.ui.dark_text_color') }}">{{ $stats['total'] }}</p>
-                <p class="mt-1 text-xs {{ config('blind.ui.dark_text_secondary_color') }}">{{ $stats['trashed'] }} excluído(s)</p>
-            </div>
-
-        </section>
-
+        <span class="text-xs px-3 py-2 rounded-lg bg-zinc-800 border border-white/5 text-zinc-300">
+            Visão geral
+        </span>
     </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <x-partials.card title="Total de usuários" text="{{ $stats['total'] }}" bottom="Ver usuários"
+            href="{{ route('admin.users.index') }}" description="{{ $stats['trashed'] }} excluidos">
+            <x-ui.icon-user />
+        </x-partials.card>
+    </div>
+
 </x-layouts.admin>

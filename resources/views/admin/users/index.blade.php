@@ -121,7 +121,7 @@
                                     </td>
 
                                     <td class="px-5 py-4">
-                                        <x-ui.role-badge :role="$user->role" />
+                                        <x-ui.badge-role :role="$user->role" />
                                     </td>
 
                                     <td class="px-5 py-4 {{ config('blind.ui.dark_text_secondary_color') }}">

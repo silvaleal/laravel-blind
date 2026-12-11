@@ -11,8 +11,6 @@
                 <h1 class="text-2xl font-semibold {{ config('blind.ui.dark_text_color') }}">
                     Editar usuário
                 </h1>
-
-                <x-ui.role-badge :role="$user->role" />
             </div>
 
             <p class="mt-1 text-sm {{ config('blind.ui.dark_text_secondary_color') }}">
