@@ -32,7 +32,7 @@
             <input type="hidden" name="token" value="{{ $token }}">
             <input type="hidden" name="email" value="{{ $email }}">
 
-            <x-ui.input
+            <x-partials.input
                 type="password"
                 name="password"
                 title="Nova senha"
@@ -41,7 +41,7 @@
                 required
             />
 
-            <x-ui.input
+            <x-partials.input
                 type="password"
                 name="password_confirmation"
                 title="Confirme a nova senha"
@@ -50,9 +50,9 @@
                 required
             />
 
-            <x-ui.button class="mt-2">
+            <x-partials.button class="mt-2">
                 Redefinir senha
-            </x-ui.button>
+            </x-partials.button>
         </form>
 
         <p class="mt-6 text-center text-sm text-white/40">

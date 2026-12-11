@@ -29,7 +29,8 @@ class UserLoginController extends Controller
 
             return to_route('user.index');
         } catch (Exception $e) {
-            dd($e->getMessage());
+            return to_route('login')->with('error', $e->getMessage());
+            // dd($e->getMessage());
         }
     }
 }

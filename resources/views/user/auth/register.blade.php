@@ -8,7 +8,7 @@
         <form action="{{ route('user.register.store') }}" method="post" class="flex flex-col gap-4">
             @csrf
 
-            <x-ui.input
+            <x-partials.input
                 type="text"
                 name="name"
                 title="Nome"
@@ -17,7 +17,7 @@
                 required
             />
 
-            <x-ui.input
+            <x-partials.input
                 type="email"
                 name="email"
                 title="Email"
@@ -26,7 +26,7 @@
                 required
             />
 
-            <x-ui.input
+            <x-partials.input
                 type="password"
                 name="password"
                 title="Senha"
@@ -35,7 +35,7 @@
                 required
             />
 
-            <x-ui.input
+            <x-partials.input
                 type="password"
                 name="password_confirmation"
                 title="Confirme a senha"
@@ -44,9 +44,9 @@
                 required
             />
 
-            <x-ui.button class="mt-2">
+            <x-partials.button class="mt-2">
                 Cadastrar
-            </x-ui.button>
+            </x-partials.button>
         </form>
 
         <p class="mt-6 text-center text-sm text-white/40">

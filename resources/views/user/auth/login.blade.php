@@ -11,16 +11,22 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-100/90">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <form action="{{ route('user.login.store') }}" method="post" class="flex flex-col gap-4">
             @csrf
 
-            <x-ui.input type="email" name="email" title="Email" placeholder="voce@exemplo.com" required />
+            <x-partials.input type="email" name="email" title="Email" placeholder="voce@exemplo.com" required />
 
-            <x-ui.input type="password" name="password" title="Senha" placeholder="••••••••" required />
+            <x-partials.input type="password" name="password" title="Senha" placeholder="••••••••" required />
 
-            <x-ui.button class="mt-2">
+            <x-partials.button class="mt-2">
                 Entrar
-            </x-ui.button>
+            </x-partials.button>
         </form>
 
         <div class="flex gap-2">

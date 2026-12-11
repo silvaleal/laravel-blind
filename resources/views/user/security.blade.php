@@ -23,11 +23,11 @@
                 @method('PUT')
 
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-ui.input type="text" name="name" title="Nome" placeholder=""
+                    <x-partials.input type="text" name="name" title="Nome" placeholder=""
                         autocomplete="name" :value="old('name', auth()->user()->name)" required />
 
                     <div>
-                        <x-ui.input type="email" name="email" title="Email" placeholder="voce@exemplo.com"
+                        <x-partials.input type="email" name="email" title="Email" placeholder="voce@exemplo.com"
                             autocomplete="email" :value="old('email', auth()->user()->email)" required />
 
                         @if (Auth::user()->email_verified_at)
@@ -40,9 +40,9 @@
                 </div>
 
                 <div class="flex justify-end">
-                    <x-ui.button class="sm:w-auto">
+                    <x-partials.button class="sm:w-auto">
                         Salvar alterações
-                    </x-ui.button>
+                    </x-partials.button>
                 </div>
             </form>
         </section>
@@ -57,21 +57,21 @@
                 @csrf
                 @method('PUT')
 
-                <x-ui.input type="password" name="current_password" title="Senha atual" placeholder="••••••••"
+                <x-partials.input type="password" name="current_password" title="Senha atual" placeholder="••••••••"
                     autocomplete="current-password" required />
 
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-ui.input type="password" name="password" title="Nova senha" placeholder="Crie uma senha"
+                    <x-partials.input type="password" name="password" title="Nova senha" placeholder="Crie uma senha"
                         autocomplete="new-password" required />
 
-                    <x-ui.input type="password" name="password_confirmation" title="Confirme a nova senha"
+                    <x-partials.input type="password" name="password_confirmation" title="Confirme a nova senha"
                         placeholder="Repita a senha" autocomplete="new-password" required />
                 </div>
 
                 <div class="flex justify-end">
-                    <x-ui.button class="sm:w-auto">
+                    <x-partials.button class="sm:w-auto">
                         Atualizar senha
-                    </x-ui.button>
+                    </x-partials.button>
                 </div>
             </form>
         </section>
@@ -83,7 +83,7 @@
                 </div>
 
                 <div class="shrink-0">
-                    <x-ui.modal title="Confirmar exclusão">
+                    <x-partials.modal title="Confirmar exclusão">
                         <x-slot name="button">
                             <span
                                 class="inline-flex w-full items-center justify-center rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-500 active:scale-[.98]">
@@ -113,12 +113,12 @@
                                     @enderror
                                 </div>
 
-                                <x-ui.button variant="danger">
+                                <x-partials.button variant="danger">
                                     Excluir minha conta
-                                </x-ui.button>
+                                </x-partials.button>
                             </form>
                         </div>
-                    </x-ui.modal>
+                    </x-partials.modal>
                 </div>
             </div>
         </section>

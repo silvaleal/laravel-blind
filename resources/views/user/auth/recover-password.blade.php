@@ -32,7 +32,7 @@
         <form action="{{ route('user.auth.recover-password.store') }}" method="post" class="flex flex-col gap-4">
             @csrf
 
-            <x-ui.input
+            <x-partials.input
                 type="email"
                 name="email"
                 title="Email"
@@ -41,9 +41,9 @@
                 required
             />
 
-            <x-ui.button class="mt-2">
+            <x-partials.button class="mt-2">
                 Enviar link de recuperação
-            </x-ui.button>
+            </x-partials.button>
         </form>
 
         <p class="mt-6 text-center text-sm text-white/40">
