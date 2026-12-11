@@ -16,8 +16,8 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        <x-partials.card title="Total de usuários" text="{{ $stats['total'] }}" bottom="Ver usuários"
-            href="{{ route('admin.users.index') }}" description="{{ $stats['trashed'] }} excluidos">
+        <x-partials.card title="Total de usuários" text="{{ $stats['total'] }} Ativos" bottom="Ver usuários"
+            href="{{ route('admin.users.index') }}" description="{{ $stats['trashed'] }} Excluidos">
             <x-ui.icon-user />
         </x-partials.card>
     </div>
